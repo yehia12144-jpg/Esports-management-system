@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rounds</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <a href="/" style="
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+">Home</a>
+
+    <div class="container-box">
+        <h1>Rounds</h1>
+
+        <!-- STEP 1: Select a match using GET request (does not save anything yet) -->
+        <form method="GET">
+            <label>Select Match</label>
+            <select name="match">
+                {% for match in matches %}
+                    <!-- Keeps the previously selected match highlighted in the dropdown -->
+                    <option value="{{ match.match_id }}"
+                        {% if selected_match and selected_match.match_id == match.match_id %}selected{% endif %}>
+                        Match {{ match.match_id }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Load Teams</button>   <!-- Reloads the page with the match's teams -->
+        </form>
+
+        <!-- STEP 2: Only shown after a match is selected -->
+        {% if selected_match %}
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Passes the selected match ID as a hidden field so the backend knows which match -->
+            <input type="hidden" name="match" value="{{ selected_match.match_id }}">
+
+            <!-- Dropdown: only shows the 2 teams in the selected match -->
+            <label>Winner Team</label>
+            <select name="winner">
+                {% for team in match_teams %}
+                    <option value="{{ team.team_id }}">{{ team.team_name }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Add Round</button>   <!-- Saves the round result to the database -->
+        </form>
+        {% endif %}
+
+        <!-- Displays all previously recorded rounds below the form -->
+        {% for round in rounds %}
+            <div class="card-box">
+                Match {{ round.match_id }} - Round {{ round.round_number }} - Winner: {{ round.winner_team }}
+            </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

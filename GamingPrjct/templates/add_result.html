@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Result</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+    <a href="/" style="
+        display: inline-block;
+        padding: 10px 18px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    ">Home</a>
+</div>
+
+<div class="container-box">
+    <h1>Add Result</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Match</label>
+        <select name="match">
+            {% for match in matches %}
+                <option value="{{ match.match_id }}">Match {{ match.match_id }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Winner</label>
+        <select name="winner">
+            {% for team in teams %}
+                <option value="{{ team.team_id }}">{{ team.team_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Score</label>
+        <input type="text" name="score">
+
+        <button type="submit">Save Result</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <a href="/" style="
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+">Home</a>
+
+    <div class="container-box">
+        <h1>Report</h1>
+
+        <!-- CARD 1: General stats - total matches played and the best performing team -->
+        <div class="card-box">
+            <h3>Total Matches: {{ total_matches }}</h3>
+            <h3>Best Team: {{ best_team }}</h3>
+        </div>
+
+        <!-- CARD 2: Player and hero highlights -->
+        <div class="card-box">
+            <h3>Best Player: {{ best_player.player__username }}</h3>      <!-- Player with most kills -->
+            <h3>Most Picked Hero: {{ best_hero.hero__hero_name }}</h3>    <!-- Hero picked the most -->
+        </div>
+
+        <!-- CARD 3: Lists all tournaments and their format types -->
+        <div class="card-box">
+            <h3>Tournaments</h3>
+            {% for t in tournament_formats %}
+                <p>{{ t.name }} - {{ t.format }}</p>
+            {% endfor %}
+        </div>
+
+        <!-- CARD 4: Shows how many wins each team has -->
+        <div class="card-box">
+            <h3>Team Wins</h3>
+            {% for item in win_data %}
+                <p>{{ item.team }} - {{ item.wins }} wins</p>
+            {% endfor %}
+        </div>
+
+        <!-- CARD 5: Meta Report - hero stats with picks, wins, and calculated win rate -->
+        <div class="card-box">
+            <h3>Meta Report - Most Played Heroes by Win Rate</h3>
+            {% for hero in hero_stats %}
+                <p>
+                    {{ hero.hero__hero_name }} —
+                    Picks: {{ hero.total_picks }},      <!-- How many times this hero was chosen -->
+                    Wins: {{ hero.total_wins }},        <!-- How many times this hero's team won -->
+                    Win Rate: {{ hero.win_rate }}%      <!-- Calculated as (wins/picks) * 100 -->
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

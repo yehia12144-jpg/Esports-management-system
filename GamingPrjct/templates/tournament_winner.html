@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tournament Winner</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <a href="/" style="
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+">Home</a>
+
+    <div class="container-box">
+        <h1>Tournament Winner</h1>
+
+        <!-- Uses GET (not POST) since we're only reading/checking, not saving data -->
+        <form method="GET">
+            <label>Tournament</label>
+            <select name="tournament">
+                {% for tournament in tournaments %}
+                    <!-- Keeps the selected tournament highlighted after submitting -->
+                    <option value="{{ tournament.tournament_id }}"
+                        {% if selected_tournament and selected_tournament.tournament_id == tournament.tournament_id %}selected{% endif %}>
+                        {{ tournament.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Check Winner</button>
+        </form>
+
+        <!-- If a winner is found in the database, display their team name -->
+        {% if winner %}
+            <div class="card-box">
+                Current Winner / Champion: {{ winner.team_name }}
+            </div>
+
+        <!-- Otherwise show a message like "Tournament still in progress" -->
+        {% elif message %}
+            <div class="card-box">{{ message }}</div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

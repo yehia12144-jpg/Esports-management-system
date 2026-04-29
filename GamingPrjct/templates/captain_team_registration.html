@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Captain Team Registration</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <a href="/" style="
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+">Home</a>
+
+    <div class="container-box">
+        <h1>Captain Team Registration</h1>
+
+        <!-- Shows an error message in RED if something went wrong (e.g. team already registered) -->
+        {% if error %}
+            <div style="color: red;">{{ error }}</div>
+        {% endif %}
+
+        <!-- Shows a success message in GREEN if registration worked -->
+        {% if success %}
+            <div style="color: green;">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}    <!-- Django security token -->
+
+            <!-- Dropdown: lists all teams from the database -->
+            <label>Team</label>
+            <select name="team">
+                {% for team in teams %}
+                    <option value="{{ team.team_id }}">{{ team.team_name }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Dropdown: lists all players (to assign as captain) -->
+            <label>Captain</label>
+            <select name="captain">
+                {% for player in players %}
+                    <option value="{{ player.player_id }}">{{ player.username }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Dropdown: lists all available tournaments to register into -->
+            <label>Tournament</label>
+            <select name="tournament">
+                {% for tournament in tournaments %}
+                    <option value="{{ tournament.tournament_id }}">{{ tournament.name }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Register Team</button>
+        </form>
+    </div>
+
+</body>
+</html>

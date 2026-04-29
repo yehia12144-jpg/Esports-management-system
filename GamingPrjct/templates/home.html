@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container-box">
+    <h1>Tournament System</h1>
+
+    <a href="/create-tournament/" class="custom-link blue">Create Tournament</a>
+    <a href="/captain-team-registration/" class="custom-link green">Register Team</a>
+    <a href="/seed-bracket/" class="custom-link yellow">Seed Bracket</a>
+    <a href="/rounds/" class="custom-link red">Play Rounds</a>
+    <a href="/generate-next-round/" class="custom-link cyan">Generate Next Round</a>
+    <a href="/tournament-winner/" class="custom-link blue">Tournament Winner</a>
+    <a href="/report/" class="custom-link green">View Report</a>
+</div>
+
+</body>
+</html>

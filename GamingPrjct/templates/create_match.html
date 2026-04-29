@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Match</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+    <a href="/" style="
+        display: inline-block;
+        padding: 10px 18px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    ">Home</a>
+</div>
+
+<div class="container-box">
+    <h1>Create Match</h1>
+
+    {% if error %}
+        <div class="card-box" style="color: red; font-weight: bold;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Step 1: choose tournament -->
+    <form method="GET">
+        <label>Tournament</label>
+        <select name="tournament">
+            {% for tournament in tournaments %}
+                <option value="{{ tournament.tournament_id }}"
+                    {% if selected_tournament and selected_tournament.tournament_id == tournament.tournament_id %}selected{% endif %}>
+                    {{ tournament.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Load Teams</button>
+    </form>
+
+    <br>
+
+    <!-- Step 2: only teams from this tournament -->
+    {% if selected_tournament %}
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="tournament" value="{{ selected_tournament.tournament_id }}">
+
+        <label>Team 1</label>
+        <select name="team1">
+            {% for team in tournament_teams %}
+                <option value="{{ team.team_id }}">{{ team.team_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Team 2</label>
+        <select name="team2">
+            {% for team in tournament_teams %}
+                <option value="{{ team.team_id }}">{{ team.team_name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Create Match</button>
+    </form>
+    {% endif %}
+</div>
+
+</body>
+</html>

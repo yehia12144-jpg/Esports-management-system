@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Next Round</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- HOME BUTTON -->
+    <a href="/" style="
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+">Home</a>
+
+    <div class="container-box">
+        <h1>Generate Next Round</h1>
+
+        <!-- Shows success or error message after attempting to generate -->
+        {% if message %}
+            <div class="card-box">{{ message }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- Dropdown: pick which tournament to advance -->
+            <label>Tournament</label>
+            <select name="tournament">                     <!-- not really used-->
+                {% for tournament in tournaments %}
+                    <option value="{{ tournament.tournament_id }}">{{ tournament.name }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Triggers the backend logic to pair up winners into new matches -->
+            <button type="submit">Generate Next Round</button>
+        </form>
+    </div>
+
+</body>
+</html>

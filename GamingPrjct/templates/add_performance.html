@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Performance</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+    <a href="/" style="
+        display: inline-block;
+        padding: 10px 18px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    ">Home</a>
+</div>
+
+<div class="container-box">
+    <h1>Add Performance</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Match</label>
+        <select name="match">
+            {% for match in matches %}
+                <option value="{{ match.match_id }}">Match {{ match.match_id }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Player</label>
+        <select name="player">
+            {% for player in players %}
+                <option value="{{ player.player_id }}">{{ player.username }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Hero</label>
+        <select name="hero">
+            {% for hero in heroes %}
+                <option value="{{ hero.hero_id }}">{{ hero.hero_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Kills</label>
+        <input type="number" name="kills" placeholder="Kills">
+
+        <label>Assists</label>
+        <input type="number" name="assists" placeholder="Assists">
+
+        <label>Deaths</label>
+        <input type="number" name="deaths" placeholder="Deaths">
+
+        <label style="display:block; margin: 10px 0;">
+            <input type="checkbox" name="winner"> Winner
+        </label>
+
+        <button type="submit">Save Performance</button>
+    </form>
+</div>
+
+</body>
+</html>

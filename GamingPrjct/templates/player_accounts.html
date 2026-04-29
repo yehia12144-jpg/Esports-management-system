@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Accounts</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div style="margin-bottom: 20px;">
+    <a href="/" style="
+        display: inline-block;
+        padding: 10px 18px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    ">Home</a>
+</div>
+
+<div class="container-box">
+    <h1>Player Accounts</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Player</label>
+        <select name="player">
+            {% for player in players %}
+                <option value="{{ player.player_id }}">{{ player.username }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Platform</label>
+        <select name="platform">
+            {% for platform in platforms %}
+                <option value="{{ platform.platform_id }}">{{ platform.platform_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Account Username</label>
+        <input type="text" name="account_username" placeholder="Account Username">
+
+        <button type="submit">Save Account</button>
+    </form>
+
+    <br>
+
+    {% for account in accounts %}
+        <div class="card-box">
+            {{ account.player.username }} - {{ account.platform.platform_name }} - {{ account.account_username }}
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
